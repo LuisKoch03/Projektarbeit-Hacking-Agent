@@ -12,11 +12,18 @@ dependencies = [
     "langchain>=1.0.0,<2.0.0",
     "langchain-openai>=1.0.0,<2.0.0",
     "openai>=2.0.0,<3.0.0",
+    "pywebview>=6.0,<7.0",
     "python-dotenv>=1.0.0",
 ]
 
 [project.scripts]
 hacking-agent = "hacking_agent.cli:main"
 
+[project.gui-scripts]
+hacking-agent-gui = "hacking_agent.desktop:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+hacking_agent = ["frontend/*.html", "frontend/*.css", "frontend/*.js"]

@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Oberflächenentwurf für den Projektarbeit Hacking Agent">
     <title>Hacking Agent</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
 </head>
 
 <!--
@@ -13,6 +15,7 @@
     data-agent-state="working"  = laufende Sicherheitsanalyse
     data-agent-state="safe"     = Schutz-, Ergebnis- und Hilfemodus
 -->
+
 <body data-agent-state="safe" data-chat-state="new">
     <div class="ambient-grid" aria-hidden="true"></div>
 
@@ -28,7 +31,7 @@
                 </div>
             </div>
 
-            <button class="new-chat-button" type="button">
+            <button class="new-chat-button" id="new-chat-button" type="button">
                 <span aria-hidden="true">＋</span>
                 Neuer Chat
             </button>
@@ -36,54 +39,47 @@
             <nav class="navigation">
                 <p class="navigation-label">Arbeitsbereich</p>
 
-                <a class="navigation-link active" href="#chat" aria-current="page">
+                <a class="navigation-link active" href="#chat" data-page="chat" aria-current="page">
                     <span class="navigation-icon" aria-hidden="true">⌁</span>
                     Chat
                 </a>
 
-                <div class="chat-list" aria-label="Gespeicherte Chats">
-                    <a class="chat-entry current" href="#chat">
-                        <span class="chat-entry-title">Neuer Chat</span>
-                        <span class="chat-entry-date">Jetzt</span>
-                    </a>
-                    <a class="chat-entry" href="#chat-docker">
-                        <span class="chat-entry-title">Docker-Umgebung prüfen</span>
-                        <span class="chat-entry-date">Gestern</span>
-                    </a>
-                    <a class="chat-entry" href="#chat-zap">
-                        <span class="chat-entry-title">ZAP-Scan vorbereiten</span>
-                        <span class="chat-entry-date">18. Nov.</span>
-                    </a>
-                </div>
+                <div class="chat-list" id="chat-list" aria-label="Gespeicherte Chats"></div>
 
-                <a class="navigation-link tools-link" href="#tools">
+                <button
+                    class="navigation-link tools-link"
+                    id="tools-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="tool-list"
+                >
                     <span class="navigation-icon" aria-hidden="true">◇</span>
                     Werkzeuge
                     <span class="navigation-arrow" aria-hidden="true">›</span>
-                </a>
+                </button>
 
-                <div class="tool-list" aria-label="Verfügbare Werkzeuge">
+                <div class="tool-list" id="tool-list" aria-label="Verfügbare Werkzeuge">
                     <a class="tool-entry" href="#tools-nmap">
                         <span>Nmap</span>
-                        <span class="tool-state inactive">Inaktiv</span>
+                        <span class="tool-state inactive" data-tool-status="nmap">Inaktiv</span>
                     </a>
                     <a class="tool-entry" href="#tools-zap">
                         <span>OWASP ZAP</span>
-                        <span class="tool-state inactive">Inaktiv</span>
+                        <span class="tool-state inactive" data-tool-status="zap">Inaktiv</span>
                     </a>
                     <a class="tool-entry" href="#tools-hashcat">
                         <span>Hashcat</span>
-                        <span class="tool-state inactive">Inaktiv</span>
+                        <span class="tool-state inactive" data-tool-status="hashcat">Inaktiv</span>
                     </a>
                 </div>
 
-                <a class="navigation-link project-link" href="#project">
+                <a class="navigation-link project-link" href="#project" data-page="project">
                     <span class="navigation-icon" aria-hidden="true">▣</span>
                     Projektbeschreibung
                 </a>
             </nav>
 
-            <a class="settings-link" href="#settings">
+            <a class="settings-link" href="#settings" data-page="settings">
                 <span aria-hidden="true">⚙</span>
                 Einstellungen
             </a>
@@ -93,15 +89,15 @@
             <header class="topbar">
                 <div class="session-heading">
                     <div class="session-label-row">
-                        <p class="eyebrow">Aktive Sitzung</p>
-                        <span class="auto-title-badge">Automatisch benannt</span>
+                        <p class="eyebrow" id="view-context">Aktive Sitzung</p>
+                        <span class="auto-title-badge" id="auto-title-badge">Automatisch benannt</span>
                     </div>
-                    <h1>Neuer Chat</h1>
+                    <h1 id="view-title">Neuer Chat</h1>
                 </div>
 
             </header>
 
-            <section class="conversation" aria-label="Chatverlauf">
+            <section class="conversation" id="conversation" aria-label="Chatverlauf">
                 <section class="welcome-card" aria-labelledby="welcome-title">
                     <div class="welcome-emblem" aria-hidden="true">
                         <svg viewBox="0 0 64 72" role="img">
@@ -119,7 +115,7 @@
                             erkläre Ergebnisse verständlich und helfe dir, deine Systeme
                             anschließend besser zu schützen.
                         </p>
-                        <a class="project-reference" href="#project">
+                        <a class="project-reference" href="#project" data-page="project">
                             Weitere Informationen findest du in der Projektbeschreibung
                             <span aria-hidden="true">→</span>
                         </a>
@@ -167,14 +163,14 @@
                     </div>
                 </section>
 
-                <div class="message-row user-message">
+                <div class="message-row user-message" data-sample-message>
                     <div class="message-bubble">
                         Prüfe bitte, welche Dienste auf meinem Testserver laufen.
                     </div>
                     <div class="avatar user-avatar" aria-label="Benutzer">DU</div>
                 </div>
 
-                <div class="message-row agent-message">
+                <div class="message-row agent-message" data-sample-message>
                     <div class="avatar agent-avatar" aria-label="Hacking Agent">&gt;_</div>
                     <div class="message-content">
                         <div class="message-meta">
@@ -200,14 +196,14 @@
                             eindeutigen Freigabe gestartet.
                         </p>
                     </div>
-                    <span class="tools-counter">0 / 3 aktiv</span>
+                    <span class="tools-counter" id="tools-counter">0 / 3 aktiv</span>
                 </div>
 
                 <div class="tools-grid">
                     <article class="tool-card" id="tools-nmap">
                         <div class="tool-card-topline">
                             <span class="tool-code">NMAP</span>
-                            <span class="tool-state inactive">Inaktiv</span>
+                            <span class="tool-state inactive" data-tool-status="nmap">Inaktiv</span>
                         </div>
                         <h3>Netzwerkanalyse</h3>
                         <p>Untersucht freigegebene Hosts, Ports und erreichbare Dienste.</p>
@@ -217,7 +213,7 @@
                     <article class="tool-card" id="tools-zap">
                         <div class="tool-card-topline">
                             <span class="tool-code">ZAP</span>
-                            <span class="tool-state inactive">Inaktiv</span>
+                            <span class="tool-state inactive" data-tool-status="zap">Inaktiv</span>
                         </div>
                         <h3>Webanalyse</h3>
                         <p>Prüft autorisierte Webanwendungen passiv oder nach Bestätigung aktiv.</p>
@@ -227,7 +223,7 @@
                     <article class="tool-card" id="tools-hashcat">
                         <div class="tool-card-topline">
                             <span class="tool-code">HASHCAT</span>
-                            <span class="tool-state inactive">Inaktiv</span>
+                            <span class="tool-state inactive" data-tool-status="hashcat">Inaktiv</span>
                         </div>
                         <h3>Passwort-Audit</h3>
                         <p>Analysiert bereitgestellte Test-Hashes in einer kontrollierten Umgebung.</p>
@@ -247,7 +243,7 @@
                     <span class="settings-state">Lokale Konfiguration</span>
                 </div>
 
-                <form class="settings-form">
+                <form class="settings-form" id="settings-form">
                     <fieldset class="settings-section language-section">
                         <legend>Sprache</legend>
                         <p class="settings-description">
@@ -324,7 +320,7 @@
                                 </div>
                                 <div class="inline-field">
                                     <input id="model-name" name="model-name" type="text" placeholder="modell:version">
-                                    <button type="button">Installieren</button>
+                                    <button id="install-model-button" type="button">Installieren</button>
                                 </div>
                             </div>
                         </div>
@@ -349,7 +345,8 @@
                                 </label>
                                 <label class="full-width-field">
                                     <span class="field-label">API-Key</span>
-                                    <input name="api-key" type="password" placeholder="API-Key eingeben" autocomplete="off">
+                                    <input name="api-key" type="password" placeholder="API-Key eingeben"
+                                        autocomplete="off">
                                 </label>
                             </div>
                         </div>
@@ -363,14 +360,10 @@
             </section>
 
             <footer class="composer-area">
-                <form class="composer">
+                <form class="composer" id="chat-form">
                     <label class="visually-hidden" for="message">Nachricht</label>
-                    <textarea
-                        id="message"
-                        name="message"
-                        rows="1"
-                        placeholder="Nachricht an den Hacking Agent …"
-                    ></textarea>
+                    <textarea id="message" name="message" rows="1"
+                        placeholder="Nachricht an den Hacking Agent …"></textarea>
                     <button class="send-button" type="submit" aria-label="Nachricht senden">
                         <span aria-hidden="true">↑</span>
                     </button>
@@ -381,5 +374,8 @@
             </footer>
         </main>
     </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
+
 </html>

@@ -12,6 +12,8 @@ from urllib.request import ProxyHandler, build_opener
 from dotenv import load_dotenv
 from langchain.tools import tool
 
+from ..tool_activity import track_tool_activity
+
 
 class ZapError(RuntimeError):
     """Raised when the local ZAP service cannot complete a request."""
@@ -270,10 +272,11 @@ def zap_scan(
     ist JSON mit der Anzahl der Befunde je Risiko sowie bis zu ``max_alerts``
     detaillierten Befunden.
     """
-    return _zap_scan_impl(
-        target_url=target_url,
-        scan_mode=scan_mode,
-        authorization_confirmed=authorization_confirmed,
-        timeout_seconds=timeout_seconds,
-        max_alerts=max_alerts,
-    )
+    with track_tool_activity("zap"):
+        return _zap_scan_impl(
+            target_url=target_url,
+            scan_mode=scan_mode,
+            authorization_confirmed=authorization_confirmed,
+            timeout_seconds=timeout_seconds,
+            max_alerts=max_alerts,
+        )
