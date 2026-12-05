@@ -8,6 +8,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 COMPOSE_FILE = PROJECT_ROOT / "compose.yaml"
+NO_WINDOW_CREATION_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 @tool
 def nmap_scan(
@@ -96,6 +97,7 @@ def nmap_scan(
             errors="replace",
             timeout=timeout_seconds,
             shell=False,
+            creationflags=NO_WINDOW_CREATION_FLAGS,
         )
     except subprocess.TimeoutExpired:
         return f"Error: Nmap scan exceeded {timeout_seconds} seconds and was stopped."

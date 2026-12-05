@@ -17,6 +17,7 @@ from .tool_activity import is_tool_active
 FRONTEND_FILE = Path(__file__).resolve().parent / "frontend" / "index.html"
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 COMPOSE_FILE = PROJECT_ROOT / "compose.yaml"
+NO_WINDOW_CREATION_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 @dataclass
@@ -88,6 +89,7 @@ class DesktopApi:
                 errors="replace",
                 timeout=5,
                 shell=False,
+                creationflags=NO_WINDOW_CREATION_FLAGS,
             )
         except (OSError, subprocess.TimeoutExpired) as error:
             return {
@@ -259,7 +261,7 @@ def main() -> None:
         min_size=(900, 620),
     )
 
-    webview.start(debug=True)
+    webview.start(debug=False)
 
 
 if __name__ == "__main__":

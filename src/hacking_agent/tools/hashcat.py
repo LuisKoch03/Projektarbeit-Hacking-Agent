@@ -10,6 +10,7 @@ from langchain.tools import tool
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 COMPOSE_FILE = PROJECT_ROOT / "compose.yaml"
+NO_WINDOW_CREATION_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 CONTAINER_WORDLIST_DIR = "/data/wordlists"
 CONTAINER_WORK_DIR = "/data/work"
@@ -133,6 +134,7 @@ def _run_hashcat(
         timeout=_hashcat_timeout(),
         check=False,
         shell=False,
+        creationflags=NO_WINDOW_CREATION_FLAGS,
     )
 
 
